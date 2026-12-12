@@ -2,15 +2,18 @@
 
 **计算地球物理 / 三维电磁正演与反演的高性能数值实现**
 
-博士阶段做的是三维电磁正反演：柱坐标系线性近似、八叉树矢量有限元、多重低秩修正的高斯–牛顿反演。
+博士阶段做的是三维电磁正反演：八叉树矢量有限元、多重低秩修正的高斯–牛顿反演。
 日常写 C++（Eigen / FFTW / MUMPS，MPI 做域分解组装），用 Cython 封装给 Python 调用。
-关心的问题是把大规模反问题算得足够便宜——二阶优化、低秩 Hessian 近似、多数据集联合的权重分配。
+针对特定场景的正演加速，另有一套全域三维电磁线性近似方案——以代理模型替代全波仿真。
+关心的问题是把大规模仿真与反演（优化）问题算得足够便宜——混合求解器、二阶优化、低秩 Hessian 近似、多目标联合优化。
 
 **Computational geophysics · numerical solvers for 3D EM forward & inverse problems.**
 I build the numerical machinery behind geophysical imaging: mostly **C++** (Eigen / FFTW / MUMPS,
-MPI for domain-decomposed assembly), wrapped for Python with **Cython**. My interest is making
-large-scale inverse problems cheap enough to be practical — second-order optimisation, low-rank
-Hessian approximation, and weighting strategies for joint datasets.
+MPI for domain-decomposed assembly), wrapped for Python with **Cython**. For a restricted class of
+problems I also use a global 3D linear approximation — a surrogate model in place of full-wave
+simulation — to speed up forward modelling. My interest is making large-scale simulation and
+inversion (optimisation) cheap enough to be practical — hybrid solvers, second-order optimisation,
+low-rank Hessian approximation, and multi-objective joint optimisation.
 
 ---
 
@@ -70,3 +73,4 @@ PhD candidate, School of Geosciences and Info-Physics, Central South University.
 ### 联系 / Contact
 
 `lijintai2022@126.com`
+
